@@ -35,6 +35,10 @@ def main() -> None:
     # Mira's anchors are named in the lock, the scenes and the check.
     for anchor in ("mole", "freckles", "widow's peak"):
         assert ENTRY.count(anchor) >= 2, anchor
+    # My own ration check: red is meant to stay a lone accent, so its
+    # mentions are counted, and the key-light side must echo in the scenes.
+    assert ENTRY.count("red") == 4, "red accent mentions drifted"
+    assert ENTRY.count("camera-left") == 2, "key direction must echo in scenes"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
